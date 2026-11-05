@@ -138,7 +138,7 @@ const faqs = [
   </section>
 
   <ServicesGrid region={region.slug} title={`Everything we do in ${city.name}`} />
-  <ReviewsSection region={region.slug} limit={3} />
+  <ReviewsSection region={region.slug} city={city.name} limit={3} />
   <FaqSection faqs={faqs} title={`HVAC in ${city.name}: common questions`} surface={false} />
 
   <section class="wrap pb-12">

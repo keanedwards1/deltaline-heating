@@ -217,6 +217,17 @@ test('FAQ search narrows results and helps when nothing matches', async ({ page 
   await expect(page.getByRole('link', { name: 'Ask us directly' })).toBeVisible();
 });
 
+test('FAQ cards open and close again', async ({ page }) => {
+  await page.goto('/faq');
+  const card = page.locator('details.faq').first();
+  const answer = card.locator('p');
+  await expect(answer).toBeHidden();
+  await card.locator('summary').click();
+  await expect(answer).toBeVisible();
+  await card.locator('summary').click();
+  await expect(answer).toBeHidden();
+});
+
 test('every conversion page keeps a way to call or book in view', async ({ page, isMobile }) => {
   for (const path of ['/pricing', '/warranties', '/locations/bay-area/oakland/heat-pumps']) {
     await page.goto(path);

@@ -18,7 +18,7 @@ These appear on the site. Each needs to be accurate or removed.
 - [ ] Handwritten captions such as "Boots off at the door, every time"
 - [ ] Rating, review count, years in business and homes served (`src/data/site.ts`)
 - [ ] The "12 cities with local crews" stat on the About page
-- [ ] Replace sample reviews with real, verifiable ones and remove the "Sample reviews" note
+- [ ] Replace all 72 sample reviews with real, verifiable ones and remove the "Sample reviews" note
 - [ ] Licensed, bonded and insured
 - [ ] 24/7 emergency line and same-day service
 - [ ] Upfront written pricing and diagnostic fee credit

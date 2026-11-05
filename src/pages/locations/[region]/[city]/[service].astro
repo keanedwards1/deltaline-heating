@@ -103,7 +103,7 @@ const nearbyCities = citiesIn(city.region).filter((item) => item.slug !== city.s
     label={bookLabel}
     region={region.slug}
   />
-  <ReviewsSection region={region.slug} limit={3} />
+  <ReviewsSection region={region.slug} city={city.name} limit={3} />
   <FaqSection faqs={faqs} title={`${service.name} in ${city.name}: common questions`} />
 
   <section class="wrap py-12">

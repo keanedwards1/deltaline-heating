@@ -7,11 +7,19 @@ import SectionHeading from './SectionHeading.astro';
 
 interface Props {
   region?: RegionSlug;
+  /** City name. Its reviews come first, followed by the rest of the region. */
+  city?: string;
   limit?: number;
 }
 
-const { region, limit } = Astro.props;
-const shown = region ? reviews.filter((review) => review.region === region) : reviews;
+const { region, city, limit } = Astro.props;
+const inRegion = region ? reviews.filter((review) => review.region === region) : reviews;
+const shown = city
+  ? [
+      ...inRegion.filter((review) => review.city === city),
+      ...inRegion.filter((review) => review.city !== city),
+    ]
+  : inRegion;
 ---
 
 <section class="section">

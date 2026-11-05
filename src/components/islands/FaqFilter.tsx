@@ -33,11 +33,11 @@ export default function FaqFilter({ faqs }: { faqs: Faq[] }) {
             <h2 className="t-eyebrow">{category}</h2>
             <div className="mt-3 grid gap-3 lg:grid-cols-2">
               {items.map((faq) => (
-                <details key={faq.q} className="faq card self-start !rounded-md !shadow-none">
-                  <summary className="flex min-h-14 cursor-pointer items-center px-5 py-3 font-bold">
-                    {faq.q}
-                  </summary>
-                  <p className="px-5 pb-5 text-ink-soft">{faq.a}</p>
+                <details key={faq.q} className="faq card self-start">
+                  <summary>{faq.q}</summary>
+                  <div className="faq-body">
+                    <p>{faq.a}</p>
+                  </div>
                 </details>
               ))}
             </div>
