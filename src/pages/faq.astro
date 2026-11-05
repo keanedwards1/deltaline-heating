@@ -1,0 +1,37 @@
+---
+import FaqFilter from '@/components/islands/FaqFilter';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { faqs } from '@/data/faqs';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqJsonLd } from '@/lib/jsonld';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQ', href: '/faq' },
+];
+---
+
+<BaseLayout
+  title="Frequently asked questions"
+  description="Answers about pricing, scheduling, financing, permits and warranties."
+  jsonLd={[faqJsonLd(faqs)]}
+>
+  <PageHero
+    title="Questions, answered"
+    lead="Pricing, timing, permits and more."
+    crumbs={crumbs}
+    cta={false}
+  />
+  <section class="section">
+    <div class="wrap">
+      <FaqFilter client:load faqs={faqs} />
+    </div>
+  </section>
+  <CtaBand
+    title="Still have a question?"
+    body="Call us or send a message, and a real person will help."
+    href="/contact"
+    label="Contact us"
+  />
+</BaseLayout>

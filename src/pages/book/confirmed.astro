@@ -1,0 +1,18 @@
+---
+import BookingConfirmation from '@/components/islands/BookingConfirmation';
+import { DEFAULT_REGION, regionMeta } from '@/data/regionMeta';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Booking received"
+  description="Your booking request has been received."
+  noindex
+  focused
+>
+  <section class="bg-surface">
+    <div class="wrap max-w-[80rem] py-10 sm:py-14">
+      <BookingConfirmation client:load defaultPhone={regionMeta[DEFAULT_REGION].phone} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import { site } from '@/data/site';
+import LegalLayout from '@/layouts/LegalLayout.astro';
+---
+
+<LegalLayout title="Privacy policy" description="How we collect, use and protect your information.">
+  <p>
+    This policy explains how {site.name} handles personal information collected through this
+    website.
+  </p>
+  <h2>Information we collect</h2>
+  <p>
+    We collect details you give us, such as your name, phone number, email, address and service
+    needs. We also collect basic device and usage data through cookies and analytics tools.
+  </p>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To schedule and provide service</li>
+    <li>To answer your questions</li>
+    <li>To send appointment updates</li>
+    <li>To improve our website and services</li>
+  </ul>
+  <h2>Sharing</h2>
+  <p>
+    We share information with vendors who help us operate, such as scheduling, payment, financing
+    and analytics providers.
+  </p>
+  <h2 id="your-choices">Your privacy choices</h2>
+  <p>
+    California residents may have rights to know, delete and correct personal information, and to
+    opt out of the sale or sharing of it. To make a request, email {site.email}.
+  </p>
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to {site.email}.</p>
+</LegalLayout>

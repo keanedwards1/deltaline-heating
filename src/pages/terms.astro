@@ -1,0 +1,21 @@
+---
+import { site } from '@/data/site';
+import LegalLayout from '@/layouts/LegalLayout.astro';
+---
+
+<LegalLayout title="Terms of use" description="The terms that apply when you use this website.">
+  <p>By using this website, you agree to these terms.</p>
+  <h2>Website content</h2>
+  <p>
+    Content is provided for general information. Estimates and tools on this site are not a
+    diagnosis or a binding quote.
+  </p>
+  <h2>Bookings</h2>
+  <p>
+    Online bookings are requests until confirmed. Arrival windows depend on technician availability.
+  </p>
+  <h2>Offers</h2>
+  <p>Offers are subject to the terms shown with each offer and may change or end without notice.</p>
+  <h2>Contact</h2>
+  <p>Questions can be sent to {site.email}.</p>
+</LegalLayout>

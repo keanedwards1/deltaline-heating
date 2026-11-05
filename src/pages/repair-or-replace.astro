@@ -1,0 +1,103 @@
+---
+import LeadForm from '@/components/islands/LeadForm';
+import RepairEstimator from '@/components/islands/RepairEstimator';
+import PageHero from '@/components/sections/PageHero.astro';
+import RelatedPosts from '@/components/sections/RelatedPosts.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Repair or replace', href: '/repair-or-replace' },
+];
+const lifespans = [
+  { system: 'Central AC', years: '12 to 15 years' },
+  { system: 'Gas furnace', years: '15 to 20 years' },
+  { system: 'Heat pump', years: '12 to 15 years' },
+  { system: 'Ductless system', years: '15 to 20 years' },
+];
+const factors = [
+  {
+    title: 'Age',
+    body: 'Many systems last around 15 years, and often less under heavy Valley use.',
+  },
+  {
+    title: 'Repair history',
+    body: 'Two or more big repairs in two years is a sign worth paying attention to.',
+  },
+  {
+    title: 'Comfort',
+    body: 'Hot rooms and rising bills can point to a system that no longer fits your home.',
+  },
+  {
+    title: 'Refrigerant',
+    body: 'Older R-22 systems can be expensive to recharge because the refrigerant is no longer produced.',
+  },
+];
+---
+
+<BaseLayout
+  title="Repair or replace estimator"
+  description="Use our quick estimator to see whether repairing or replacing your HVAC system makes more sense."
+>
+  <PageHero
+    title="Should you repair or replace?"
+    lead="Get a quick first read in 30 seconds, then ask us for real prices on both."
+    crumbs={crumbs}
+    cta={false}
+  />
+  <section class="section bg-surface">
+    <div class="wrap">
+      <RepairEstimator client:load />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="What the numbers don’t show" />
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {factors.map((factor) => (
+          <li class="card p-5">
+            <h3 class="t-h3">{factor.title}</h3>
+            <p class="mt-1 text-[0.9375rem] text-ink-soft">{factor.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section bg-surface">
+    <div class="wrap grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <SectionHeading eyebrow="Rough lifespans" title="How long systems usually last" />
+        <p class="mt-3 text-ink-soft">
+          These are averages. Heavy use in the Valley can shorten them, and regular maintenance can
+          stretch them.
+        </p>
+      </div>
+      <dl class="ticket grid gap-x-6 gap-y-3 p-6 pt-9 sm:grid-cols-2">
+        {lifespans.map((item) => (
+          <div class="border-b border-dashed border-ink/25 pb-2">
+            <dt class="text-sm text-ink-soft">{item.system}</dt>
+            <dd class="num font-bold">{item.years}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <RelatedPosts service="ac-repair" />
+  <section class="section bg-blue-50">
+    <div class="wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading
+        title="Prefer a second opinion?"
+        lead="Tell us about your system and we’ll call you with honest advice on what to do next."
+      />
+      <div class="card p-5 sm:p-7">
+        <LeadForm
+          client:visible
+          type="estimate"
+          submitLabel="Request a callback"
+          messageLabel="What’s going on with your system?"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

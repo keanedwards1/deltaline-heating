@@ -1,0 +1,30 @@
+---
+import PageHero from '@/components/sections/PageHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="We couldn't find that page." noindex>
+  <PageHero
+    title="This page has gone cold"
+    lead="We couldn’t find what you were looking for, but we can still help."
+  />
+  <section class="section">
+    <div class="wrap flex flex-wrap gap-x-6 gap-y-2">
+      <a class="link" href="/">
+        Home
+      </a>
+      <a class="link" href="/services">
+        Services
+      </a>
+      <a class="link" href="/locations">
+        Locations
+      </a>
+      <a class="link" href="/offers">
+        Offers
+      </a>
+      <a class="link" href="/contact">
+        Contact
+      </a>
+    </div>
+  </section>
+</BaseLayout>

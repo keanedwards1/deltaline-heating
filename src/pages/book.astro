@@ -1,0 +1,39 @@
+---
+import BookingFlow from '@/components/islands/BookingFlow';
+import { offers } from '@/data/offers';
+import { cities } from '@/data/regions';
+import { services } from '@/data/services';
+import { symptoms } from '@/data/symptoms';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const serviceOptions = services.map(({ slug, name, blurb, intent, regions }) => ({
+  slug,
+  name,
+  blurb,
+  intent,
+  regions,
+}));
+const cityNames = Object.fromEntries(cities.map((city) => [city.slug, city.name]));
+const symptomLabels = Object.fromEntries(symptoms.map((symptom) => [symptom.id, symptom.label]));
+const offerTitles = Object.fromEntries(
+  offers.map((offer) => [offer.id, `${offer.value}: ${offer.title}`]),
+);
+---
+
+<BaseLayout
+  title="Book service"
+  description="Book a heating or air conditioning visit online in about a minute."
+  focused
+>
+  <section class="min-h-[70vh] bg-surface">
+    <div class="wrap max-w-[92rem] py-8 sm:py-12">
+      <BookingFlow
+        client:load
+        services={serviceOptions}
+        symptomLabels={symptomLabels}
+        offerTitles={offerTitles}
+        cityNames={cityNames}
+      />
+    </div>
+  </section>
+</BaseLayout>

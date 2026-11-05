@@ -1,0 +1,161 @@
+---
+import PageHero from '@/components/sections/PageHero.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import OfferCard from '@/components/sections/OfferCard.astro';
+import ZipCheck from '@/components/islands/ZipCheck';
+import Icon from '@/components/ui/Icon.astro';
+import { offers } from '@/data/offers';
+import { coreServiceSlugs, localNotes, localPath } from '@/data/localPages';
+import { getService } from '@/data/services';
+import { regionPhotos } from '@/data/photos';
+import { cities, getRegion, citiesIn, type City } from '@/data/regions';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, businessJsonLd, faqJsonLd } from '@/lib/jsonld';
+
+export const getStaticPaths = () =>
+  cities.map((city) => ({ params: { region: city.region, city: city.slug }, props: { city } }));
+
+const { city } = Astro.props as { city: City };
+const region = getRegion(city.region);
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Locations', href: '/locations' },
+  { name: region.shortName, href: `/locations/${region.slug}` },
+  { name: city.name, href: `/locations/${region.slug}/${city.slug}` },
+];
+const siblings = citiesIn(city.region).filter((item) => item.slug !== city.slug);
+const bookHref = `/book?city=${city.slug}`;
+const localOffers = offers.filter((offer) => offer.regions.includes(region.slug));
+const faqs = [
+  {
+    q: `Do you serve all of ${city.name}?`,
+    a: `Yes, along with nearby areas including ${city.nearby.join(', ')}. Enter your ZIP to confirm.`,
+  },
+  {
+    q: `Can you come today in ${city.name}?`,
+    a: 'Same-day visits are often available, especially if you book or call before noon.',
+  },
+  {
+    q: `Do I need a permit for a new system in ${city.county}?`,
+    a: 'Generally yes. We pull the permit and arrange the inspection as part of the job.',
+  },
+];
+---
+
+<BaseLayout
+  title={`HVAC repair and installation in ${city.name}, CA`}
+  description={city.intro}
+  jsonLd={[businessJsonLd(origin, region, city), breadcrumbJsonLd(origin, crumbs), faqJsonLd(faqs)]}
+>
+  <PageHero
+    photo={regionPhotos[region.slug]}
+    bookHref={bookHref}
+    title={`Heating and air in ${city.name}`}
+    lead={city.intro}
+    crumbs={crumbs}
+    region={region.slug}
+    eyebrow={city.county}
+  />
+
+  <section class="section">
+    <div class="wrap grid gap-5 lg:grid-cols-2">
+      <div class="rounded-lg bg-blue-50 p-6 sm:p-8">
+        <h2 class="text-2xl font-extrabold">{city.name}’s climate</h2>
+        <p class="mt-2 text-ink-soft">{city.climate}</p>
+      </div>
+      <div class="rounded-lg bg-blue-50 p-6 sm:p-8">
+        <h2 class="text-2xl font-extrabold">Homes we work on</h2>
+        <p class="mt-2 text-ink-soft">{city.homes}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-surface">
+    <div class="wrap">
+      <SectionHeading eyebrow="Common problems" title={`What we see most in ${city.name}`} />
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {city.issues.map((issue) => (
+          <li class="card p-5">
+            <h3 class="t-h3">{issue.title}</h3>
+            <p class="mt-1 text-ink-soft">{issue.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="Most requested" title={`Popular services in ${city.name}`} />
+      <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {coreServiceSlugs.map((slug) => (
+          <li>
+            <a
+              href={localPath(city, slug)}
+              class="card group flex h-full flex-col p-5 hover:border-blue-700"
+            >
+              <span class="t-h3">
+                {getService(slug)?.name} in {city.name}
+              </span>
+              <span class="mt-2 flex-1 text-[0.9375rem] text-ink-soft">
+                {localNotes[city.slug]?.[slug]}
+              </span>
+              <span class="mt-3 inline-flex items-center gap-1 font-bold text-blue-700">
+                Learn more <Icon name="arrow" size={18} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="on-dark blueprint bg-blue-900 py-12 text-white">
+    <div class="wrap grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="t-h2">Need help in {city.name}?</h2>
+        <p class="mt-2 text-blue-100">Check your ZIP and see open times in under a minute.</p>
+      </div>
+      <ZipCheck client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="Save on your visit" title={`Offers for ${city.name} homes`} />
+      <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {localOffers.map((offer) => (
+          <li>
+            <OfferCard offer={offer} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ServicesGrid region={region.slug} title={`Everything we do in ${city.name}`} />
+  <ReviewsSection region={region.slug} limit={3} />
+  <FaqSection faqs={faqs} title={`HVAC in ${city.name}: common questions`} surface={false} />
+
+  <section class="wrap pb-12">
+    <h2 class="text-xl font-extrabold">Also serving</h2>
+    <p class="mt-1 text-ink-soft">{city.nearby.join(', ')}</p>
+    <h2 class="mt-5 text-xl font-extrabold">Nearby cities</h2>
+    <ul class="mt-1 flex flex-wrap gap-x-4">
+      {siblings.map((item) => (
+        <li>
+          <a
+            class="link inline-flex min-h-11 items-center"
+            href={`/locations/${region.slug}/${item.slug}`}
+          >
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

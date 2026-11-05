@@ -1,0 +1,79 @@
+---
+import PageHero from '@/components/sections/PageHero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { benefits, hiringSteps, roles } from '@/data/careers';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Careers', href: '/careers' },
+];
+---
+
+<BaseLayout
+  title="Careers"
+  description="Join the Deltaline team. HVAC technician, install and customer care roles in California."
+>
+  <PageHero
+    title="Do good work with good people"
+    lead="We’re hiring across the Bay Area and Central Valley."
+    crumbs={crumbs}
+    photo="thermostatVisit"
+    bookHref="#roles"
+    bookLabel="See open roles"
+  />
+  <section id="roles" class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+      <div>
+        <SectionHeading eyebrow="Join us" title="Open roles" />
+        <ul class="mt-5 space-y-3">
+          {roles.map((role) => (
+            <li>
+              <a
+                href={`/careers/${role.slug}`}
+                class="card group flex items-center justify-between gap-4 p-5 hover:border-blue-700"
+              >
+                <span>
+                  <span class="t-h3 block">{role.title}</span>
+                  <span class="block text-ink-soft">
+                    {role.place} · {role.type}
+                  </span>
+                  <span class="num mt-1 block text-sm font-semibold">{role.pay}</span>
+                </span>
+                <Icon name="arrow" class="text-blue-700" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="t-h3 text-2xl">What you’ll get</h2>
+        <ul class="mt-3 space-y-2">
+          {benefits.map((benefit) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={20} class="text-success" />
+              {benefit}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section bg-surface">
+    <div class="wrap">
+      <SectionHeading eyebrow="No runaround" title="Our hiring process" />
+      <ol class="mt-6 grid gap-4 md:grid-cols-3">
+        {hiringSteps.map((step, index) => (
+          <li class="card p-5">
+            <span class="num font-display grid size-11 place-items-center rounded-sm border-[1.5px] border-ink bg-amber-400 font-extrabold">
+              {index + 1}
+            </span>
+            <h3 class="t-h3 mt-3">{step.title}</h3>
+            <p class="mt-1 text-ink-soft">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

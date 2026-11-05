@@ -1,0 +1,93 @@
+---
+import FinancingCalculator from '@/components/islands/FinancingCalculator';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Financing', href: '/financing' },
+];
+const steps = [
+  {
+    title: 'Get your quote',
+    body: 'We’ll give you a written price with options at different levels.',
+  },
+  {
+    title: 'Apply in minutes',
+    body: 'Complete a short application with our lending partner, online or with your comfort advisor.',
+  },
+  {
+    title: 'Choose your plan',
+    body: 'Review the terms you qualify for and pick the payment that suits you.',
+  },
+];
+const faqs = [
+  {
+    q: 'Will applying affect my credit?',
+    a: 'That depends on the lender and the application type. The lender will explain this before you submit.',
+  },
+  {
+    q: 'Can I pay early?',
+    a: 'Your loan agreement sets out the terms for early repayment. Please review it before signing.',
+  },
+  {
+    q: 'What can I finance?',
+    a: 'New systems and larger repairs are typically eligible. We’ll confirm for your job.',
+  },
+];
+---
+
+<BaseLayout
+  title="HVAC financing"
+  description="Spread the cost of a new heating or cooling system with monthly payment options, subject to credit approval."
+>
+  <PageHero
+    title="Comfort now, payments that fit your budget"
+    lead="When your system fails, the timing is rarely good. Financing lets you spread the cost, subject to credit approval."
+    crumbs={crumbs}
+    bookHref="/book?service=ac-installation"
+    bookLabel="Get a free estimate"
+  />
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading
+        eyebrow="Run the numbers"
+        title="See what a monthly payment could look like"
+        lead="Move the sliders for a rough example. Your real options come with your quote."
+      />
+      <div class="mt-8">
+        <FinancingCalculator client:visible />
+      </div>
+    </div>
+  </section>
+  <section class="section bg-surface">
+    <div class="wrap">
+      <SectionHeading title="How it works" center />
+      <ol class="mt-8 grid gap-4 md:grid-cols-3">
+        {steps.map((step, index) => (
+          <li class="card p-6">
+            <span class="num font-display grid size-11 place-items-center rounded-sm border-[1.5px] border-ink bg-amber-400 font-extrabold text-ink">
+              {index + 1}
+            </span>
+            <h3 class="t-h3 mt-3">{step.title}</h3>
+            <p class="mt-1 text-ink-soft">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mx-auto mt-6 max-w-[80ch] text-center text-sm text-ink-soft">
+        Placeholder disclosure: financing is provided by third-party lenders, subject to credit
+        approval. Rates, terms and availability vary. Replace with your lender’s approved wording
+        before launch.
+      </p>
+    </div>
+  </section>
+  <FaqSection faqs={faqs} title="Financing questions" surface={false} />
+  <CtaBand
+    title="See what fits your home and budget"
+    href="/book?service=ac-installation"
+    label="Get a free estimate"
+  />
+</BaseLayout>

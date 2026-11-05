@@ -1,0 +1,145 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import InstallTiers from '@/components/sections/InstallTiers.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PriceCard from '@/components/sections/PriceCard.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { coreServiceSlugs, localPages, localPath, type LocalPage } from '@/data/localPages';
+import { servicePhotos } from '@/data/photos';
+import { citiesIn, getRegion } from '@/data/regions';
+import { getService } from '@/data/services';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, businessJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
+
+export const getStaticPaths = () =>
+  localPages.map((page) => ({
+    params: { region: page.city.region, city: page.city.slug, service: page.service.slug },
+    props: { page },
+  }));
+
+const { page } = Astro.props as { page: LocalPage };
+const { city, service, note } = page;
+const region = getRegion(city.region);
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const path = localPath(city, service.slug);
+const cityHref = `/locations/${region.slug}/${city.slug}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Locations', href: '/locations' },
+  { name: region.shortName, href: `/locations/${region.slug}` },
+  { name: city.name, href: cityHref },
+  { name: service.name, href: path },
+];
+const bookHref = `/book?service=${service.slug}&city=${city.slug}`;
+const isEstimate = service.intent === 'estimate';
+const bookLabel = isEstimate ? 'Get a free estimate' : 'Book service';
+const faqs = [
+  {
+    q: `Do you offer ${service.name} throughout ${city.name}?`,
+    a: `Yes. We cover ${city.name} and nearby areas including ${city.nearby.join(', ')}. Enter your ZIP when you book to confirm.`,
+  },
+  ...service.faqs,
+];
+const otherServices = coreServiceSlugs.filter((slug) => slug !== service.slug);
+const nearbyCities = citiesIn(city.region).filter((item) => item.slug !== city.slug);
+---
+
+<BaseLayout
+  title={`${service.name} in ${city.name}, CA`}
+  description={note}
+  jsonLd={[
+    serviceJsonLd(origin, service, path),
+    businessJsonLd(origin, region, city),
+    breadcrumbJsonLd(origin, crumbs),
+    faqJsonLd(faqs),
+  ]}
+>
+  <PageHero
+    photo={servicePhotos[service.slug]}
+    title={`${service.name} in ${city.name}`}
+    lead={note}
+    crumbs={crumbs}
+    eyebrow={city.county}
+    region={region.slug}
+    bookHref={bookHref}
+    bookLabel={bookLabel}
+  />
+
+  <section class="section">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+      <div>
+        <SectionHeading eyebrow="Local know-how" title={`What matters in ${city.name}`} />
+        <p class="mt-3 max-w-[62ch] text-ink-soft">{city.climate}</p>
+        <p class="mt-3 max-w-[62ch] text-ink-soft">{city.homes}</p>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          {city.issues.map((issue) => (
+            <li class="card p-5">
+              <h3 class="t-h3">{issue.title}</h3>
+              <p class="mt-1 text-[0.9375rem] text-ink-soft">{issue.body}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 class="t-h3 mt-8">What’s included</h3>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {service.included.map((item) => (
+            <li class="flex items-start gap-2">
+              <Icon name="check" size={20} class="mt-0.5 text-success" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <PriceCard slug={service.slug} intent={service.intent} />
+    </div>
+  </section>
+
+  {isEstimate && <InstallTiers bookHref={bookHref} />}
+  <CtaBand
+    title={`${isEstimate ? 'Planning' : 'Need'} ${service.name} in ${city.name}?`}
+    href={bookHref}
+    label={bookLabel}
+    region={region.slug}
+  />
+  <ReviewsSection region={region.slug} limit={3} />
+  <FaqSection faqs={faqs} title={`${service.name} in ${city.name}: common questions`} />
+
+  <section class="wrap py-12">
+    <div class="grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-xl font-extrabold">More services in {city.name}</h2>
+        <ul class="mt-2">
+          {otherServices.map((slug) => (
+            <li>
+              <a class="link inline-flex min-h-10 items-center" href={localPath(city, slug)}>
+                {getService(slug)?.name} in {city.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="link inline-flex min-h-10 items-center" href={cityHref}>
+              All HVAC services in {city.name}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xl font-extrabold">{service.name} nearby</h2>
+        <ul class="mt-2 grid grid-cols-2 gap-x-4">
+          {nearbyCities.map((item) => (
+            <li>
+              <a
+                class="link inline-flex min-h-10 items-center"
+                href={localPath(item, service.slug)}
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

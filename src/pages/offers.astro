@@ -1,0 +1,53 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import OfferCard from '@/components/sections/OfferCard.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { offers } from '@/data/offers';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Offers', href: '/offers' },
+];
+const regionsOf = (offer: (typeof offers)[number]) =>
+  offer.regions.length === 1 ? offer.regions[0] : undefined;
+---
+
+<BaseLayout
+  title="HVAC offers and coupons"
+  description="Current heating and air conditioning offers for Bay Area and Central Valley homeowners."
+>
+  <PageHero
+    title="Current offers"
+    lead="Ways to save on tune-ups, repairs and new systems. Offers shown match the area you’ve selected."
+    crumbs={crumbs}
+    cta={false}
+  />
+  <section class="section">
+    <div class="wrap">
+      <ul data-offer-list class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {offers.map((offer) => (
+          <li data-only-region={regionsOf(offer)} data-offer-expires={offer.expiresOn}>
+            <OfferCard offer={offer} />
+          </li>
+        ))}
+      </ul>
+      <p data-offer-empty hidden class="mt-2 text-lg">
+        No offers are running right now, but our{' '}
+        <a class="link" href="/pricing">
+          pricing
+        </a>{' '}
+        is always out in the open. Check back soon.
+      </p>
+      <p class="mt-6 text-sm text-ink-soft">
+        One offer per job. Offers can’t be combined and apply to {site.name} customers in the areas
+        shown.
+      </p>
+    </div>
+  </section>
+  <CtaBand
+    title="Apply your offer when you book"
+    body="Claiming an offer adds it to your booking automatically."
+  />
+</BaseLayout>

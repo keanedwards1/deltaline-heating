@@ -1,0 +1,46 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import { faqs } from '@/data/faqs';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+];
+---
+
+<BaseLayout
+  title="HVAC services"
+  description="Residential AC, heating, heat pump and ductless repair, installation and maintenance in the Bay Area and Central Valley."
+>
+  <PageHero
+    title="Heating and cooling services for your home"
+    lead="From a same-day repair to a full system replacement, you’ll get straight answers and clear prices."
+    crumbs={crumbs}
+  />
+  <ServicesGrid title="What can we help with?" />
+  <section class="wrap py-12">
+    <div class="grid gap-5 md:grid-cols-3">
+      <a class="card flex flex-col p-6 hover:border-blue-700" href="/book">
+        <span class="t-eyebrow">Something broken?</span>
+        <span class="t-h3 mt-1">Book a repair</span>
+        <span class="mt-1 text-ink-soft">See open times and a clear diagnostic fee.</span>
+      </a>
+      <a class="card flex flex-col p-6 hover:border-blue-700" href="/book?service=ac-installation">
+        <span class="t-eyebrow">Thinking of replacing?</span>
+        <span class="t-h3 mt-1">Get a free estimate</span>
+        <span class="mt-1 text-ink-soft">Written options with no obligation.</span>
+      </a>
+      <a class="card flex flex-col p-6 hover:border-blue-700" href="/repair-or-replace">
+        <span class="t-eyebrow">Not sure yet?</span>
+        <span class="t-h3 mt-1">Try the estimator</span>
+        <span class="mt-1 text-ink-soft">A quick first read in 30 seconds.</span>
+      </a>
+    </div>
+  </section>
+  <CtaBand />
+  <FaqSection faqs={faqs.slice(0, 4)} surface={false} />
+</BaseLayout>

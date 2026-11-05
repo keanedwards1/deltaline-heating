@@ -1,0 +1,60 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ZipCheck from '@/components/islands/ZipCheck';
+import Icon from '@/components/ui/Icon.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import { citiesIn, regions } from '@/data/regions';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Locations', href: '/locations' },
+];
+---
+
+<BaseLayout
+  title="Service areas"
+  description="Deltaline serves homes across the San Francisco Bay Area and California's Central Valley."
+>
+  <PageHero
+    title="Where we work"
+    lead="Two regions with very different weather, served by local teams who know both."
+    crumbs={crumbs}
+    cta={false}
+  >
+    <div class="mt-6 max-w-[34rem]">
+      <ZipCheck client:load />
+    </div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap grid gap-5 lg:grid-cols-2">
+      {regions.map((region) => (
+        <article class="card flex flex-col p-6 sm:p-8">
+          <h2 class="text-2xl font-extrabold">{region.name}</h2>
+          <p class="mt-2 text-ink-soft">{region.intro}</p>
+          <ul class="mt-4 grid grid-cols-2 gap-x-4">
+            {citiesIn(region.slug).map((city) => (
+              <li>
+                <a
+                  class="flex min-h-11 items-center gap-1.5 font-semibold hover:text-blue-700"
+                  href={`/locations/${region.slug}/${city.slug}`}
+                >
+                  <Icon name="pin" size={18} class="text-blue-700" />
+                  {city.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-4 pt-1">
+            <a class="btn btn-secondary" href={`/locations/${region.slug}`}>
+              Explore {region.shortName}
+            </a>
+            <PhoneLink region={region.slug} location="locations" class="link" />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,107 @@
+---
+import ClimateToggle from '@/components/islands/ClimateToggle';
+import RepairEstimator from '@/components/islands/RepairEstimator';
+import SymptomPicker from '@/components/islands/SymptomPicker';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import FinancingTeaser from '@/components/sections/FinancingTeaser.astro';
+import Hero from '@/components/sections/Hero.astro';
+import HowItWorks from '@/components/sections/HowItWorks.astro';
+import OwnerNote from '@/components/sections/OwnerNote.astro';
+import PromoBanner from '@/components/sections/PromoBanner.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import TrustStrip from '@/components/sections/TrustStrip.astro';
+import { faqs } from '@/data/faqs';
+import { photos, regionPhotos, type PhotoKey } from '@/data/photos';
+import { regions } from '@/data/regions';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqJsonLd } from '@/lib/jsonld';
+import { responsivePhoto } from '@/lib/photoAssets';
+
+const homeFaqs = faqs.filter((faq) => faq.home);
+const captions: Record<string, string> = {
+  'bay-area': 'Foggy at noon, 95° past the tunnel.',
+  'central-valley': 'June to September, the AC earns its keep.',
+};
+const heroPhoto = await responsivePhoto('technicianAtCondenser', 2400);
+const climate = await Promise.all(
+  regions.map(async (region) => {
+    const key = regionPhotos[region.slug] as PhotoKey;
+    const { src, srcSet } = await responsivePhoto(key);
+    return {
+      slug: region.slug,
+      shortName: region.shortName,
+      headline: region.climateHeadline,
+      body: region.climateBody,
+      facts: region.climateFacts,
+      priorities: region.priorities,
+      photo: { src, srcSet, alt: photos[key].alt },
+      caption: captions[region.slug] ?? '',
+    };
+  }),
+);
+---
+
+<BaseLayout title={site.name} description={site.description} jsonLd={[faqJsonLd(homeFaqs)]}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={heroPhoto.srcSet}
+    imagesizes="(min-width: 64rem) 50vw, 100vw"
+    fetchpriority="high"
+  />
+  <Hero />
+  <TrustStrip />
+  <ReviewsSection limit={3} />
+
+  <section id="symptoms" class="section bg-surface">
+    <div class="wrap">
+      <SectionHeading
+        eyebrow="Start here"
+        title="What’s your system doing?"
+        lead="Pick what you’re seeing. We’ll explain what it may mean, what to try and how soon to act."
+      />
+      <div class="mt-8">
+        <SymptomPicker client:visible />
+      </div>
+    </div>
+  </section>
+
+  <PromoBanner />
+  <ServicesGrid />
+
+  <section class="on-dark blueprint section bg-blue-900 text-white">
+    <div class="wrap">
+      <div class="mb-8 max-w-3xl">
+        <p class="t-eyebrow mb-2">Why local matters</p>
+        <h2 class="t-h2">Two climates, one crew</h2>
+        <p class="t-lead mt-3 text-blue-100">
+          A foggy Sunset flat and a Fresno ranch home need very different things. Here’s how we plan
+          for each.
+        </p>
+      </div>
+      <ClimateToggle client:visible regions={climate} />
+    </div>
+  </section>
+
+  <section id="repair-or-replace" class="section">
+    <div class="wrap">
+      <SectionHeading
+        eyebrow="Repair or replace"
+        title="Got a repair quote? Check it in 30 seconds."
+        lead="Slide in your system’s age and the quote for a quick first read before you spend anything."
+      />
+      <div class="mt-8">
+        <RepairEstimator client:visible />
+      </div>
+    </div>
+  </section>
+
+  <OwnerNote />
+  <HowItWorks />
+  <FinancingTeaser />
+  <FaqSection faqs={homeFaqs} />
+</BaseLayout>

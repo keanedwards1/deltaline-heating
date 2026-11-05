@@ -1,0 +1,122 @@
+---
+import LeadForm from '@/components/islands/LeadForm';
+import PageHero from '@/components/sections/PageHero.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { regions } from '@/data/regions';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact' },
+];
+const routes = [
+  {
+    icon: 'calendar',
+    title: 'Book a repair or tune-up',
+    body: 'See open times in about a minute.',
+    href: '/book',
+    cta: 'Book service',
+  },
+  {
+    icon: 'tag',
+    title: 'Get a quote on a new system',
+    body: 'Free in-home estimate, no obligation.',
+    href: '/book?service=ac-installation',
+    cta: 'Get an estimate',
+  },
+  {
+    icon: 'wallet',
+    title: 'Pay a bill',
+    body: 'Find your invoice and pay securely.',
+    href: '/pay',
+    cta: 'Pay my bill',
+  },
+  {
+    icon: 'wrench',
+    title: 'Something else',
+    body: 'Ask a question or give us feedback.',
+    href: '#message',
+    cta: 'Send a message',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact us"
+  description="Call, text, book online or send Deltaline Heating & Air a message."
+>
+  <PageHero
+    title="How can we help?"
+    lead="Pick the quickest route below. A real person answers our calls."
+    crumbs={crumbs}
+    cta={false}
+  />
+
+  <section class="bg-urgent-soft">
+    <div class="wrap flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-bold text-urgent">
+        No heat, no AC in dangerous weather, or water pouring out? Call now, day or night.
+      </p>
+      <PhoneLink location="contact-urgent" icon class="btn btn-primary shrink-0" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {routes.map((route) => (
+          <li>
+            <a href={route.href} class="card flex h-full flex-col p-5 hover:border-blue-700">
+              <Icon name={route.icon} class="text-blue-700" />
+              <span class="t-h3 mt-2">{route.title}</span>
+              <span class="mt-1 flex-1 text-[0.9375rem] text-ink-soft">{route.body}</span>
+              <span class="mt-3 inline-flex items-center gap-1 font-bold text-blue-700">
+                {route.cta} <Icon name="arrow" size={18} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="message" class="section bg-surface">
+    <div class="wrap grid items-start gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+      <div class="card p-5 sm:p-8">
+        <h2 class="text-2xl font-extrabold">Send us a message</h2>
+        <p class="mt-1 mb-5 text-ink-soft">We reply within one business day.</p>
+        <LeadForm client:visible type="contact" />
+      </div>
+      <div class="space-y-4">
+        {regions.map((region) => (
+          <div class="card p-5">
+            <h2 class="font-extrabold">{region.name}</h2>
+            <PhoneLink
+              region={region.slug}
+              location="contact"
+              class="link mt-1 inline-block text-lg"
+            />
+            <address class="mt-1 text-ink-soft not-italic">{region.address}</address>
+          </div>
+        ))}
+        <div class="card p-5">
+          <h2 class="font-extrabold">Hours</h2>
+          <p class="mt-1 text-ink-soft">
+            {site.hours.office}
+            <br />
+            {site.hours.emergency}
+          </p>
+          <p class="mt-2 flex flex-wrap gap-x-4">
+            <a class="link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            <TextLink class="link" />
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Warranties', href: '/warranties' },
+];
+const cover = [
+  {
+    title: 'Repairs',
+    body: 'Parts and labor on the repair we carried out are covered for a set period, listed on your invoice.',
+  },
+  {
+    title: 'New equipment',
+    body: 'Manufacturer warranties apply to new systems. We register them for you where registration is required.',
+  },
+  {
+    title: 'Installation labor',
+    body: 'Our labor on new installs is covered too. The length depends on the option you choose.',
+  },
+];
+const faqs = [
+  {
+    q: 'What could void a manufacturer warranty?',
+    a: 'Common reasons include skipped registration and a lack of regular maintenance. Your paperwork lists the terms.',
+  },
+  {
+    q: 'Who do I call if something goes wrong?',
+    a: 'Call us first. We’ll work out what’s covered and take care of the manufacturer side.',
+  },
+  {
+    q: 'Do warranties transfer if I sell my home?',
+    a: 'Some do. Check your documents or ask us, because it varies by manufacturer.',
+  },
+];
+---
+
+<BaseLayout
+  title="Warranties"
+  description="How Deltaline repair, labor and equipment warranties work."
+>
+  <PageHero
+    title="We stand behind our work"
+    lead="Here’s how our cover works. Your quote and invoice always list the exact terms for your job."
+    crumbs={crumbs}
+  />
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="What’s covered" title="Three layers of protection" />
+      <ul class="mt-6 grid gap-5 md:grid-cols-3">
+        {cover.map((item) => (
+          <li class="ticket p-6 pt-9">
+            <Icon name="shield" class="text-blue-700" />
+            <h3 class="t-h3 mt-2">{item.title}</h3>
+            <p class="mt-1 text-ink-soft">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <FaqSection faqs={faqs} title="Warranty questions" />
+  <CtaBand />
+</BaseLayout>

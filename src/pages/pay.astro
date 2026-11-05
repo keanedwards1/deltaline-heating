@@ -1,0 +1,59 @@
+---
+import PayBill from '@/components/islands/PayBill';
+import PageHero from '@/components/sections/PageHero.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Pay my bill', href: '/pay' },
+];
+---
+
+<BaseLayout
+  title="Pay my bill"
+  description="Find your Deltaline invoice and pay it securely online."
+>
+  <PageHero
+    title="Pay your bill"
+    lead="Enter your invoice number and service ZIP. You’ll pay on a secure payment page, so we never see or store your card details here."
+    crumbs={crumbs}
+    cta={false}
+  />
+  <section class="section">
+    <div class="wrap grid items-start gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <div class="ticket p-5 pt-8 sm:p-8 sm:pt-10">
+        <h2 class="text-2xl font-extrabold">Find your invoice</h2>
+        <p class="mt-1 mb-5 text-ink-soft">Your invoice number is at the top of your receipt.</p>
+        <PayBill client:load />
+      </div>
+      <div class="space-y-5">
+        <div>
+          <h2 class="t-h3">Prefer to pay by phone?</h2>
+          <p class="text-ink-soft">
+            Call <PhoneLink location="pay" class="link" /> during office hours.
+          </p>
+        </div>
+        <div>
+          <h2 class="t-h3">Question about a charge?</h2>
+          <p class="text-ink-soft">
+            <a class="link" href="/contact">
+              Contact us
+            </a>{' '}
+            and we’ll go through it with you.
+          </p>
+        </div>
+        <div>
+          <h2 class="t-h3">Financing a job?</h2>
+          <p class="text-ink-soft">
+            See{' '}
+            <a class="link" href="/financing">
+              our financing options
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

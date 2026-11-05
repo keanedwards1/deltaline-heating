@@ -1,0 +1,137 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import OwnerNote from '@/components/sections/OwnerNote.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+];
+const stats = [
+  { value: site.stats.years, label: 'Years serving California' },
+  { value: site.stats.homes, label: 'Homes helped' },
+  { value: site.stats.rating, label: 'Average rating' },
+  { value: '12', label: 'Cities with local crews' },
+];
+const values = [
+  {
+    title: 'Tell the truth',
+    body: 'If it can wait, we’ll say so. If it’s not worth fixing, we’ll tell you that too.',
+  },
+  { title: 'Price it first', body: 'You’ll see the number before any work starts, every time.' },
+  {
+    title: 'Respect the home',
+    body: 'Floor covers, tidy work and a clean finish are part of the job.',
+  },
+];
+const timeline = [
+  { year: '2008', text: 'One van, one technician and a lot of Oakland floor furnaces.' },
+  { year: '2013', text: 'Opened our Stockton office and started serving the Valley.' },
+  { year: '2019', text: 'Began training every installer on heat pumps and ductless systems.' },
+  { year: 'Today', text: 'Local crews across 12 cities, and still the same promise.' },
+];
+const team = [
+  { initials: 'DR', name: site.owner.name, role: 'Owner' },
+  { initials: 'MO', name: 'Marcus Oyelaran', role: 'Service manager' },
+  { initials: 'LC', name: 'Lena Castillo', role: 'Install manager' },
+  { initials: 'PS', name: 'Priya Shah', role: 'Customer care lead' },
+];
+const credentials = [
+  'California C-20 HVAC license',
+  'EPA 608 certified technicians',
+  'Liability and workers’ compensation insurance',
+  'Background-checked employees',
+];
+---
+
+<BaseLayout
+  title="About us"
+  description="Meet Deltaline Heating & Air, a residential HVAC company serving the Bay Area and Central Valley."
+>
+  <PageHero
+    title="Named for what connects us"
+    lead="The Delta links the Bay and the Valley. Delta-T is how technicians measure whether a system is really working. We care about both."
+    crumbs={crumbs}
+    photo="technicianGauges"
+  />
+  <section class="border-b border-line">
+    <dl class="wrap grid grid-cols-2 gap-6 py-10 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-ink-soft">{stat.label}</dt>
+          <dd class="num font-display text-4xl font-extrabold text-blue-700">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="What we believe" title="Three promises we make on every job" />
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {values.map((value) => (
+          <li class="card p-6">
+            <h3 class="t-h3">{value.title}</h3>
+            <p class="mt-1 text-ink-soft">{value.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <OwnerNote />
+  <section class="on-dark blueprint section bg-blue-900 text-white">
+    <div class="wrap">
+      <p class="t-eyebrow mb-2">How we got here</p>
+      <h2 class="t-h2">From one van to two regions</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {timeline.map((item) => (
+          <li class="border-t-2 border-amber-400 pt-3">
+            <p class="num font-display text-2xl font-extrabold text-amber-400">{item.year}</p>
+            <p class="mt-1 text-blue-100">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+      <div>
+        <SectionHeading eyebrow="The people you’ll talk to" title="Meet the team" />
+        <ul class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {team.map((person) => (
+            <li class="card p-4 text-center">
+              <span
+                class="font-display mx-auto grid size-16 place-items-center rounded-full bg-blue-100 text-xl font-extrabold text-blue-800"
+                aria-hidden="true"
+              >
+                {person.initials}
+              </span>
+              <p class="mt-2 font-bold">{person.name}</p>
+              <p class="text-sm text-ink-soft">{person.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="ticket self-start p-6 pt-9">
+        <h2 class="t-h3 text-2xl">Our credentials</h2>
+        <ul class="mt-3 space-y-2">
+          {credentials.map((item) => (
+            <li class="flex items-start gap-2">
+              <Icon name="shield" size={20} class="mt-0.5 text-blue-700" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-sm text-ink-soft">
+          License: {site.license}. You can verify any contractor on the CSLB website.
+        </p>
+      </div>
+    </div>
+  </section>
+  <ReviewsSection limit={3} />
+  <CtaBand />
+</BaseLayout>

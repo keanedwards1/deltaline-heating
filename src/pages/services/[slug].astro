@@ -1,0 +1,161 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import HowItWorks from '@/components/sections/HowItWorks.astro';
+import InstallTiers from '@/components/sections/InstallTiers.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PriceCard from '@/components/sections/PriceCard.astro';
+import RelatedPosts from '@/components/sections/RelatedPosts.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { isCoreService, localPath } from '@/data/localPages';
+import { servicePhotos } from '@/data/photos';
+import { citiesIn, regions } from '@/data/regions';
+import { services, type Service } from '@/data/services';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
+
+export const getStaticPaths = () =>
+  services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+
+const { service } = Astro.props as { service: Service };
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const path = `/services/${service.slug}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: service.name, href: path },
+];
+const bookHref = `/book?service=${service.slug}`;
+const isEstimate = service.intent === 'estimate';
+const isUrgent = service.intent === 'urgent';
+const bookLabel = isEstimate
+  ? 'Get a free estimate'
+  : isUrgent
+    ? 'Request a callback'
+    : 'Book service';
+const served = regions.filter(
+  (region) => !service.regions || service.regions.includes(region.slug),
+);
+const hasCityPages = isCoreService(service.slug);
+---
+
+<BaseLayout
+  title={service.name}
+  description={`${service.blurb} ${service.name} across the Bay Area and Central Valley.`}
+  jsonLd={[
+    serviceJsonLd(origin, service, path),
+    breadcrumbJsonLd(origin, crumbs),
+    faqJsonLd(service.faqs),
+  ]}
+>
+  <PageHero
+    photo={servicePhotos[service.slug]}
+    title={service.headline}
+    lead={service.intro}
+    crumbs={crumbs}
+    eyebrow={service.name}
+    bookHref={bookHref}
+    bookLabel={bookLabel}
+    callFirst={isUrgent}
+  />
+
+  <section class="section">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[1fr_1fr_0.95fr] lg:gap-12">
+      <div>
+        <SectionHeading title="Signs it’s time to call" />
+        <ul class="mt-5 space-y-2.5">
+          {service.signs.map((sign) => (
+            <li class="flex items-start gap-2.5 font-semibold">
+              <span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rotate-45 bg-amber-400" />
+              {sign}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <SectionHeading title="What’s included" />
+        <ul class="mt-5 space-y-3">
+          {service.included.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" size={22} class="text-success" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <PriceCard slug={service.slug} intent={service.intent} />
+    </div>
+  </section>
+
+  {isEstimate && <InstallTiers bookHref={bookHref} />}
+  {service.intent === 'repair' && service.group !== 'care' && (
+    <section class="wrap pb-10">
+      <div class="coupon flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold">Got a big repair quote?</h2>
+          <p class="mt-1">Check whether it’s worth fixing before you spend anything.</p>
+        </div>
+        <a class="btn btn-outline shrink-0" href="/repair-or-replace">
+          Try the estimator
+        </a>
+      </div>
+    </section>
+  )}
+
+  <HowItWorks />
+
+  <section class="wrap pb-14">
+    <h2 class="text-2xl font-extrabold">{service.name} near you</h2>
+    {service.regions && <p class="mt-1 text-ink-soft">Currently offered in the Bay Area only.</p>}
+    {hasCityPages ? (
+      <div class="mt-4 grid gap-6 md:grid-cols-2">
+        {served.map((region) => (
+          <div>
+            <a class="font-bold hover:text-blue-700" href={`/locations/${region.slug}`}>
+              {region.name}
+            </a>
+            <ul class="mt-2 grid grid-cols-2 gap-x-4">
+              {citiesIn(region.slug).map((city) => (
+                <li>
+                  <a
+                    class="link inline-flex min-h-10 items-center"
+                    href={localPath(city, service.slug)}
+                  >
+                    {city.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {served.map((region) => (
+          <li>
+            <a
+              href={`/locations/${region.slug}`}
+              class="card flex items-center justify-between gap-3 p-4 font-bold hover:border-blue-700"
+            >
+              {service.name} in the {region.shortName}
+              <Icon name="arrow" size={20} class="text-blue-700" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <CtaBand
+    title={isEstimate ? 'Ready to compare options?' : `Need ${service.name}?`}
+    href={bookHref}
+    label={bookLabel}
+  />
+  <FaqSection faqs={service.faqs} title={`${service.name} questions`} />
+  <ReviewsSection limit={3} />
+  <RelatedPosts service={service.slug} />
+  <ServicesGrid exclude={service.slug} title="Other ways we can help" />
+</BaseLayout>

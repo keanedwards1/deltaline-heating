@@ -1,0 +1,101 @@
+---
+import CtaBand from '@/components/sections/CtaBand.astro';
+import OfferCard from '@/components/sections/OfferCard.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import SectionHeading from '@/components/sections/SectionHeading.astro';
+import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { offers } from '@/data/offers';
+import { regionPhotos } from '@/data/photos';
+import { citiesIn, regions, type Region } from '@/data/regions';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, businessJsonLd } from '@/lib/jsonld';
+
+export const getStaticPaths = () =>
+  regions.map((region) => ({ params: { region: region.slug }, props: { region } }));
+
+const { region } = Astro.props as { region: Region };
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Locations', href: '/locations' },
+  { name: region.shortName, href: `/locations/${region.slug}` },
+];
+const regionOffers = offers.filter((offer) => offer.regions.includes(region.slug));
+---
+
+<BaseLayout
+  title={`HVAC service in the ${region.name}`}
+  description={region.intro}
+  jsonLd={[businessJsonLd(origin, region), breadcrumbJsonLd(origin, crumbs)]}
+>
+  <PageHero
+    photo={regionPhotos[region.slug]}
+    title={`Heating and air for the ${region.name}`}
+    lead={region.intro}
+    crumbs={crumbs}
+    region={region.slug}
+  />
+
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeading
+          eyebrow="Local climate"
+          title={region.climateHeadline}
+          lead={region.climateBody}
+        />
+      </div>
+      <dl class="grid gap-3 sm:grid-cols-2">
+        {region.climateFacts.map((fact) => (
+          <div class="rounded-md bg-blue-50 p-4">
+            <dt class="text-sm font-semibold text-ink-soft">{fact.label}</dt>
+            <dd class="mt-1 text-lg leading-snug font-bold">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section bg-surface">
+    <div class="wrap">
+      <SectionHeading eyebrow="Areas we serve" title={`Cities across the ${region.shortName}`} />
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {citiesIn(region.slug).map((city) => (
+          <li>
+            <a
+              href={`/locations/${region.slug}/${city.slug}`}
+              class="card flex h-full flex-col p-5 hover:border-blue-700"
+            >
+              <span class="flex items-center gap-1.5 text-lg font-bold">
+                <Icon name="pin" size={20} class="text-blue-700" />
+                {city.name}
+              </span>
+              <span class="mt-1 text-sm text-ink-soft">
+                {city.county}, including {city.nearby.join(', ')}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="Offers" title={`Current ${region.shortName} offers`} />
+      <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {regionOffers.map((offer) => (
+          <li>
+            <OfferCard offer={offer} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ServicesGrid region={region.slug} />
+  <ReviewsSection region={region.slug} />
+  <CtaBand region={region.slug} />
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import { site } from '@/data/site';
+import LegalLayout from '@/layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+  title="Accessibility"
+  description="Our commitment to making this website usable for everyone."
+>
+  <p>{site.name} wants this website to work for everyone. We aim to meet WCAG 2.2 Level AA.</p>
+  <h2>Need help?</h2>
+  <p>
+    If you have trouble using any part of this site, email {site.email} or call us, and we’ll help
+    you directly.
+  </p>
+</LegalLayout>
