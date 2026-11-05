@@ -1,0 +1,23 @@
+---
+import PageHero from '@/components/sections/PageHero.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero title={title} cta={false} />
+  <div class="wrap section">
+    <div class="prose-body measure">
+      <p class="rounded-md bg-amber-100 p-3 font-semibold">
+        Template text. This page needs review by a qualified attorney before launch.
+      </p>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

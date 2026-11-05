@@ -1,0 +1,73 @@
+---
+const TICKS = 49;
+const START = -120;
+const SWEEP = 240;
+const CENTER = 240;
+
+const mix = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+const blend = (from: number[], to: number[], t: number) =>
+  `rgb(${from.map((value, index) => mix(value, to[index]!, t)).join(' ')})`;
+// Cool to neutral to warm. A direct blue-to-amber blend goes muddy through the middle.
+const color = (t: number) =>
+  t < 0.5
+    ? blend([20, 87, 200], [185, 211, 247], t * 2)
+    : blend([255, 214, 138], [245, 158, 11], (t - 0.5) * 2);
+
+const ticks = Array.from({ length: TICKS }, (_, index) => {
+  const t = index / (TICKS - 1);
+  const angle = ((START + SWEEP * t - 90) * Math.PI) / 180;
+  const long = index % 6 === 0;
+  const inner = long ? 150 : 158;
+  return {
+    x1: CENTER + inner * Math.cos(angle),
+    y1: CENTER + inner * Math.sin(angle),
+    x2: CENTER + 174 * Math.cos(angle),
+    y2: CENTER + 174 * Math.sin(angle),
+    stroke: color(t),
+    width: long ? 5 : 3.5,
+  };
+});
+---
+
+<svg
+  viewBox="40 40 400 400"
+  class="h-auto w-full drop-shadow-[0_8px_16px_rgb(8_31_74/35%)]"
+  role="img"
+  aria-label="Thermostat dial set to a comfortable 72 degrees"
+>
+  <circle cx="240" cy="240" r="198" fill="#ffffff"></circle>
+  {ticks.map((tick) => (
+    <line
+      x1={tick.x1.toFixed(1)}
+      y1={tick.y1.toFixed(1)}
+      x2={tick.x2.toFixed(1)}
+      y2={tick.y2.toFixed(1)}
+      stroke={tick.stroke}
+      stroke-width={tick.width}
+      stroke-linecap="round"
+    ></line>
+  ))}
+  <text
+    x="240"
+    y="268"
+    text-anchor="middle"
+    font-size="116"
+    font-weight="800"
+    fill="#0e2440"
+    letter-spacing="-5"
+    font-family="Bricolage Grotesque Variable, system-ui, sans-serif"
+  >
+    72°
+  </text>
+  <text
+    x="240"
+    y="330"
+    text-anchor="middle"
+    font-size="44"
+    font-weight="700"
+    fill="#1457c8"
+    font-family="Caveat Variable, cursive"
+  >
+    just right
+  </text>
+</svg>

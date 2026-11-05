@@ -1,0 +1,81 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const steps = [
+  {
+    title: 'Book in a minute',
+    body: 'Pick a time window online or call us. We’ll confirm by text straight away.',
+  },
+  {
+    title: 'Know who’s coming',
+    body: 'You’ll get your technician’s name, photo and a live arrival text.',
+  },
+  {
+    title: 'See the price first',
+    body: 'We diagnose the problem, then give you written options before any work begins.',
+  },
+  {
+    title: 'We make it right',
+    body: 'We test everything, clean up and follow up to make sure you’re comfortable.',
+  },
+];
+---
+
+<section class="section">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+    <div>
+      <SectionHeading
+        eyebrow="Here’s what happens next"
+        title="No surprises from the first call to the final check"
+      />
+      <ol class="mt-8 space-y-6">
+        {steps.map((step, index) => (
+          <li class="flex gap-4">
+            <span class="num grid size-11 shrink-0 place-items-center rounded-sm border-[1.5px] border-ink bg-amber-400 font-display font-extrabold text-ink">
+              {index + 1}
+            </span>
+            <div>
+              <h3 class="t-h3">{step.title}</h3>
+              <p class="mt-0.5 text-ink-soft">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure
+      class="ticket mx-auto w-full max-w-sm rotate-1 p-5 pt-7"
+      aria-label="Example of the arrival message customers receive"
+    >
+      <figcaption class="text-sm font-bold text-ink-soft">Example arrival text</figcaption>
+      <div class="mt-4 flex items-center gap-3">
+        <span
+          class="grid size-14 place-items-center rounded-full bg-blue-100 text-xl font-extrabold text-blue-800"
+          aria-hidden="true"
+        >
+          AR
+        </span>
+        <div>
+          <p class="text-lg font-extrabold">Andre R.</p>
+          <p class="text-sm text-ink-soft">EPA-certified technician</p>
+        </div>
+      </div>
+      <p class="mt-4 rounded-md rounded-bl-none bg-blue-50 p-3">
+        Hi, I’m on my way and should arrive around <strong>10:30am</strong>. See you soon!
+      </p>
+      <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <dt class="text-ink-soft">Status</dt>
+          <dd class="flex items-center gap-1 font-bold text-success">
+            <Icon name="check" size={16} /> En route
+          </dd>
+        </div>
+        <div>
+          <dt class="text-ink-soft">Service</dt>
+          <dd class="font-bold">AC repair</dd>
+        </div>
+      </dl>
+    </figure>
+  </div>
+</section>

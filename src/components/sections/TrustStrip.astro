@@ -1,0 +1,27 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/data/site';
+
+const items = [
+  { icon: 'check', value: `${site.stats.rating} ★`, label: `${site.stats.reviewCount} reviews` },
+  { icon: 'shield', value: 'Licensed', label: 'Bonded and insured' },
+  { icon: 'tag', value: 'Upfront', label: 'Price before work starts' },
+  { icon: 'calendar', value: `${site.stats.years} years`, label: 'Serving California homes' },
+];
+---
+
+<section aria-label="Why homeowners trust us" class="border-b border-line bg-white">
+  <ul class="wrap grid grid-cols-2 gap-x-4 gap-y-5 py-6 lg:grid-cols-4">
+    {items.map((item) => (
+      <li class="flex items-center gap-3">
+        <span class="grid size-11 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-700">
+          <Icon name={item.icon} />
+        </span>
+        <span class="min-w-0">
+          <span class="block leading-tight font-extrabold">{item.value}</span>
+          <span class="block text-sm leading-snug text-ink-soft">{item.label}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

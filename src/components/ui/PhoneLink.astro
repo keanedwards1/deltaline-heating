@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { DEFAULT_REGION, regionMeta, telHref, type RegionSlug } from '@/data/regionMeta';
+
+interface Props {
+  /** Pin to one region's number. By default the number follows the visitor's selected region. */
+  region?: RegionSlug;
+  location: string;
+  icon?: boolean;
+  class?: string;
+}
+
+const { region, location, icon = false, class: className } = Astro.props;
+const { phone } = regionMeta[region ?? DEFAULT_REGION];
+---
+
+<a
+  href={telHref(phone)}
+  data-phone-link
+  data-phone-location={location}
+  data-phone-fixed={region ? '' : undefined}
+  class:list={['num whitespace-nowrap', className]}
+>
+  {icon && <Icon name="phone" size={18} />}
+  <span data-phone-text>{phone}</span>
+</a>

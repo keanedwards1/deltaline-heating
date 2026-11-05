@@ -1,0 +1,28 @@
+---
+import type { Offer } from '@/data/offers';
+
+interface Props {
+  offer: Offer;
+}
+
+const { offer } = Astro.props;
+---
+
+<article class="coupon flex h-full flex-col p-5">
+  <p class="num font-display text-5xl leading-none font-extrabold tracking-tight text-blue-800">
+    {offer.value}
+  </p>
+  <h3 class="mt-2 text-xl font-bold">{offer.title}</h3>
+  <p class="mt-2">{offer.blurb}</p>
+  <p class="mt-3 text-sm text-ink-soft">{offer.terms}</p>
+  <div class="mt-auto pt-5">
+    <p class="mb-3 text-sm font-semibold">Expires {offer.expires}</p>
+    <a
+      href={`/book?offer=${offer.id}&service=${offer.service}`}
+      data-offer={offer.id}
+      class="btn btn-primary w-full"
+    >
+      Claim offer
+    </a>
+  </div>
+</article>

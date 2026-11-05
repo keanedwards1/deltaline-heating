@@ -1,0 +1,57 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+
+const paths: Record<string, string> = {
+  snow: 'M12 2v20M4 7l16 10M20 7 4 17M12 6 9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5',
+  unit: 'M3 5.5h18v9H3zM7 10.5h10M7 18c.8 1 .8 2 0 3M12 18c.8 1 .8 2 0 3M17 18c.8 1 .8 2 0 3',
+  flame:
+    'M12 2.5c.8 3.6 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.6 2.3-4.8.3 1.4 1 2.3 2 2.8-.4-3.3-.1-6.2 1.2-9Z',
+  furnace:
+    'M5 3h14v18H5zM5 8h14M8.5 5.5h2M12 18c-1.7 0-2.6-1.1-2.6-2.4 0-1.5 1.7-2.1 2.6-4 .9 1.9 2.6 2.5 2.6 4 0 1.3-.9 2.4-2.6 2.4Z',
+  cycle:
+    'M20 8a8.5 8.5 0 0 0-15-2L3 8m0 0V3.5M3 8h4.5M4 16a8.5 8.5 0 0 0 15 2l2-2m0 0v4.5M21 16h-4.5',
+  split: 'M3 5h18v7H3zM6.5 9h11M8 16c-1 1-1 3 0 4M12 16c-1 1-1 3 0 4M16 16c-1 1-1 3 0 4',
+  check: 'm4.5 12.5 5 5 10-11',
+  bolt: 'M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z',
+  phone:
+    'M6.5 3h3l1.7 4.6-2.2 1.6a12 12 0 0 0 5.8 5.8l1.6-2.2L21 14.5v3c0 1.7-1.3 3-3 3C10 20.5 3.5 14 3.5 6c0-1.7 1.3-3 3-3Z',
+  arrow: 'M4 12h15m-6-6.5L19.5 12 13 18.5',
+  chevron: 'm6 9.5 6 6 6-6',
+  pin: 'M12 21.5s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5.5l3.5 2',
+  shield:
+    'M12 2.5 4.5 5.5v6c0 4.6 3 8.3 7.5 10 4.5-1.7 7.5-5.4 7.5-10v-6L12 2.5ZM8.5 12l2.5 2.5 4.5-5',
+  tag: 'M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8a1.5 1.5 0 0 1 0 2.1l-7.9 7.9a1.5 1.5 0 0 1-2.1 0l-7-7ZM8 8.5h.01',
+  close: 'm5.5 5.5 13 13m0-13-13 13',
+  menu: 'M3.5 6.5h17M3.5 12h17M3.5 17.5h17',
+  wallet:
+    'M3.5 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-14a2 2 0 0 1 0-4.5h13M16.5 14h.01',
+  wrench:
+    'M15 4a5.5 5.5 0 0 0-5 7.5L3.5 18a2 2 0 0 0 0 2.5 2 2 0 0 0 2.5 0l6.5-6.5A5.5 5.5 0 0 0 20 7.5l-3.5 3.5L13 7.5 16.5 4A5.7 5.7 0 0 0 15 4Z',
+  calendar: 'M4 5.5h16v15H4zM4 10h16M8.5 3v4M15.5 3v4',
+  sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19',
+  fog: 'M3 9h13M18.5 9H21M3 13.5h3M8.5 13.5H21M3 18h11M16.5 18H21',
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class:list={['shrink-0', className]}
+>
+  <path d={paths[name] ?? paths.check}></path>
+</svg>

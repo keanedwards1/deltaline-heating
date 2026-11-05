@@ -1,0 +1,155 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Logo from '@/components/ui/Logo.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import RegionPicker from '@/components/islands/RegionPicker';
+import { companyLinks, conversionLinks } from '@/data/nav';
+import { citiesIn, regions } from '@/data/regions';
+import { services } from '@/data/services';
+---
+
+<button
+  type="button"
+  data-mobile-open
+  aria-label="Open menu"
+  class="grid size-11 place-items-center rounded-md border border-line lg:hidden"
+>
+  <Icon name="menu" />
+</button>
+
+<dialog
+  id="mobile-nav"
+  aria-label="Menu"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-white text-ink lg:hidden"
+>
+  <div class="flex h-full flex-col">
+    <div class="wrap flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line">
+      <Logo />
+      <button
+        type="button"
+        data-mobile-close
+        aria-label="Close menu"
+        class="grid size-11 place-items-center rounded-md border border-line"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="wrap flex-1 overflow-y-auto py-2">
+      <details class="accordion">
+        <summary>
+          Services <Icon name="chevron" size={20} />
+        </summary>
+        <ul class="pb-3">
+          {services.map((service) => (
+            <li>
+              <a class="sub-link" href={`/services/${service.slug}`}>
+                {service.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="sub-link font-bold text-blue-700" href="/services">
+              All services
+            </a>
+          </li>
+        </ul>
+      </details>
+      <details class="accordion">
+        <summary>
+          Locations <Icon name="chevron" size={20} />
+        </summary>
+        <div class="pb-3">
+          {regions.map((region) => (
+            <>
+              <a class="sub-link font-bold" href={`/locations/${region.slug}`}>
+                {region.name}
+              </a>
+              <ul class="grid grid-cols-2">
+                {citiesIn(region.slug).map((city) => (
+                  <li>
+                    <a class="sub-link" href={`/locations/${region.slug}/${city.slug}`}>
+                      {city.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </div>
+      </details>
+      <details class="accordion">
+        <summary>
+          About <Icon name="chevron" size={20} />
+        </summary>
+        <ul class="pb-3">
+          {companyLinks.map((link) => (
+            <li>
+              <a class="sub-link" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      {conversionLinks.slice(0, 5).map((link) => (
+        <a href={link.href} class="top-link">
+          {link.label}
+        </a>
+      ))}
+      <div class="py-4">
+        <RegionPicker client:idle tone="light" />
+      </div>
+    </nav>
+    <div class="wrap grid shrink-0 gap-2 border-t border-line py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <Button href="/book">Book service</Button>
+      <PhoneLink location="mobile-menu" icon class="btn btn-outline" />
+      <TextLink class="btn btn-outline">Text us instead</TextLink>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .accordion,
+  .top-link {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .accordion summary,
+  .top-link {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.125rem;
+    font-weight: 700;
+    list-style: none;
+  }
+
+  .accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .sub-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('mobile-nav') as HTMLDialogElement;
+  document.querySelector('[data-mobile-open]')?.addEventListener('click', () => nav.showModal());
+  document.querySelector('[data-mobile-close]')?.addEventListener('click', () => nav.close());
+  nav.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) nav.close();
+  });
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+    if (event.matches) nav.close();
+  });
+</script>

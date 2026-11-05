@@ -1,0 +1,10 @@
+---
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+---
+
+<div class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-white p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgb(14_36_64/10%)] lg:hidden">
+  <PhoneLink location="mobile-bar" icon class="btn btn-outline px-2" />
+  <a href="/book" class="btn btn-primary px-2">
+    Book service
+  </a>
+</div>

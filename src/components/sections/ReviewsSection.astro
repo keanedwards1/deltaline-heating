@@ -1,0 +1,33 @@
+---
+import ReviewsList from '@/components/islands/ReviewsList';
+import { reviews } from '@/data/reviews';
+import { site } from '@/data/site';
+import type { RegionSlug } from '@/data/regionMeta';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  region?: RegionSlug;
+  limit?: number;
+}
+
+const { region, limit } = Astro.props;
+const shown = region ? reviews.filter((review) => review.region === region) : reviews;
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <SectionHeading
+        eyebrow="Don’t take our word for it"
+        title="Homeowners on both sides of the Altamont"
+        lead={`Rated ${site.stats.rating} out of 5 across ${site.stats.reviewCount} reviews.`}
+      />
+      <a class="link shrink-0" href="/reviews">
+        Read all reviews
+      </a>
+    </div>
+    <div class="mt-8">
+      <ReviewsList client:visible reviews={shown} limit={limit} filters={!region} />
+    </div>
+  </div>
+</section>

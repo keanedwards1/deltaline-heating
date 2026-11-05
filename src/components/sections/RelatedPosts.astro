@@ -1,0 +1,46 @@
+---
+import Photo from '@/components/ui/Photo.astro';
+import { postPhotos } from '@/data/photos';
+import { posts } from '@/data/posts';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  service?: string;
+  exclude?: string;
+  title?: string;
+}
+
+const { service, exclude, title = 'Helpful reading' } = Astro.props;
+const matching = posts.filter(
+  (post) => post.slug !== exclude && (!service || post.services.includes(service)),
+);
+const others = posts.filter((post) => post.slug !== exclude && !matching.includes(post));
+const shown = [...matching, ...others].slice(0, 3);
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading eyebrow="Before you decide" title={title} />
+    <ul class="mt-6 grid gap-5 md:grid-cols-3">
+      {shown.map((post) => (
+        <li>
+          <a
+            href={`/blog/${post.slug}`}
+            class="card group flex h-full flex-col overflow-hidden hover:border-blue-700"
+          >
+            <Photo
+              name={postPhotos[post.slug] ?? 'technicianGauges'}
+              maxWidth={800}
+              sizes="(min-width: 48rem) 33vw, 100vw"
+              class="aspect-[16/9] w-full transition-[scale] duration-700 ease-out group-hover:scale-105"
+            />
+            <span class="p-5">
+              <span class="t-h3 block">{post.title}</span>
+              <span class="mt-1 block text-sm text-ink-soft">{post.readTime}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

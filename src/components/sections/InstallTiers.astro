@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { installTiers } from '@/data/pricing';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  bookHref?: string;
+}
+
+const { bookHref = '/book?service=ac-installation' } = Astro.props;
+---
+
+<section class="section bg-surface">
+  <div class="wrap">
+    <SectionHeading
+      eyebrow="Your options"
+      title="Three levels, no pressure"
+      lead="Your estimate will show real options at each level, so you can choose what fits your home and budget."
+    />
+    <ul class="mt-8 grid gap-5 lg:grid-cols-3">
+      {installTiers.map((tier) => (
+        <li class:list={['card relative flex flex-col p-6', tier.popular && '!border-blue-700']}>
+          {tier.popular && (
+            <span class="stamp absolute top-4 right-4 text-blue-700">Most chosen</span>
+          )}
+          <h3 class="text-2xl font-extrabold">{tier.name}</h3>
+          <p class="mt-1 text-ink-soft">{tier.summary}</p>
+          <ul class="mt-4 space-y-2">
+            {tier.features.map((feature) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check" size={20} class="mt-0.5 text-success" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a class="btn btn-primary" href={bookHref}>
+        Get my free estimate
+      </a>
+      <a class="link" href="/financing">
+        See monthly payment options
+      </a>
+      <a class="link" href="/warranties">
+        How our warranties work
+      </a>
+    </div>
+  </div>
+</section>

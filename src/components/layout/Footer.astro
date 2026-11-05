@@ -1,0 +1,186 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Logo from '@/components/ui/Logo.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import ZipCheck from '@/components/islands/ZipCheck';
+import { companyLinks, conversionLinks, legalLinks } from '@/data/nav';
+import { citiesIn, regions } from '@/data/regions';
+import { services } from '@/data/services';
+import { site } from '@/data/site';
+
+const year = new Date().getFullYear();
+const payments = ['Visa', 'Mastercard', 'Amex', 'Discover', 'Check', 'Financing'];
+---
+
+<footer class="on-dark bg-blue-950 text-blue-100">
+  <div class="border-b border-white/15">
+    <div class="wrap grid items-center gap-8 py-12 lg:grid-cols-2">
+      <div>
+        <h2 class="t-h2 text-white">Need us today? Start with your ZIP.</h2>
+        <p class="mt-3 max-w-[46ch]">
+          You’ll see open time windows in under a minute, or call and talk to a person right away.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <Button href="/book" arrow>
+            Book service
+          </Button>
+          <PhoneLink location="footer-cta" icon class="btn btn-outline" />
+        </div>
+      </div>
+      <ZipCheck client:visible />
+    </div>
+  </div>
+
+  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+    <div>
+      <Logo dark />
+      <p class="mt-4 max-w-[34ch] text-[0.9375rem]">
+        {site.tagline}. Honest residential heating and cooling, from people who know your climate.
+      </p>
+      <ul class="mt-4 space-y-2 text-[0.9375rem]">
+        <li class="flex items-center gap-2">
+          <Icon name="clock" size={18} /> {site.hours.office}
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="bolt" size={18} /> {site.hours.emergency}
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="shield" size={18} /> Licensed, bonded and insured
+        </li>
+      </ul>
+      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.9375rem]">
+        {site.social.map((link) => (
+          <li>
+            <a class="foot-link" href={link.href} rel="noopener">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-label="Services">
+      <h2 class="foot-title">Services</h2>
+      <ul>
+        {services.map((service) => (
+          <li>
+            <a class="foot-link" href={`/services/${service.slug}`}>
+              {service.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Company">
+      <h2 class="foot-title">Company</h2>
+      <ul>
+        {companyLinks.map((link) => (
+          <li>
+            <a class="foot-link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="foot-title mt-6">Save and plan</h2>
+      <ul>
+        {conversionLinks.slice(0, 5).map((link) => (
+          <li>
+            <a class="foot-link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      {regions.map((region) => (
+        <div class="mb-6 last:mb-0">
+          <h2 class="foot-title">
+            <a class="hover:underline" href={`/locations/${region.slug}`}>
+              {region.shortName}
+            </a>
+          </h2>
+          <PhoneLink
+            region={region.slug}
+            location="footer-region"
+            class="font-bold text-white hover:underline"
+          />
+          <address class="mt-1 text-[0.9375rem] not-italic">{region.address}</address>
+          <p class="mt-2 text-[0.9375rem]">
+            {citiesIn(region.slug).map((city, index) => (
+              <>
+                <a
+                  class="underline-offset-2 hover:underline"
+                  href={`/locations/${region.slug}/${city.slug}`}
+                >
+                  {city.name}
+                </a>
+                {index < citiesIn(region.slug).length - 1 && ', '}
+              </>
+            ))}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="border-t border-white/15">
+    <div class="wrap space-y-4 py-6 text-sm">
+      <ul class="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
+        {payments.map((method) => (
+          <li class="rounded-sm border border-white/25 px-2 py-0.5 text-xs font-semibold">
+            {method}
+          </li>
+        ))}
+      </ul>
+      <p class="max-w-[90ch] text-blue-200">
+        Financing is subject to credit approval. Terms, rates and availability vary. Offers cannot
+        be combined and may change. Same-day service depends on technician availability.
+      </p>
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <p>
+          © {year} {site.name}. California license: {site.license} ({site.licenseClass}).
+        </p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {legalLinks.map((link) => (
+            <li>
+              <a
+                class="inline-flex min-h-6 items-center underline-offset-2 hover:underline"
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot-title {
+    margin-bottom: 0.625rem;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .foot-link {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    font-size: 0.9375rem;
+    text-underline-offset: 2px;
+  }
+
+  .foot-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+</style>

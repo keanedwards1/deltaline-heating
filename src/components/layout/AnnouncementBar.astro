@@ -1,0 +1,46 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { announcements, offers } from '@/data/offers';
+const expiryOf = (id: string) => offers.find((offer) => offer.id === id)?.expiresOn;
+---
+
+<aside id="announcement" aria-label="Current offer" class="bg-amber-400 text-ink">
+  <div class="wrap flex min-h-10 items-center justify-between gap-3 py-1.5 text-[0.9375rem]">
+    <div class="min-w-0 flex-1 text-center">
+      {announcements.map((item) => (
+        <p data-only-region={item.region} data-offer-expires={expiryOf(item.offer)}>
+          <span class="font-semibold">{item.text}</span>{' '}
+          <a href={item.href} class="font-bold whitespace-nowrap underline underline-offset-2">
+            {item.cta}
+          </a>
+        </p>
+      ))}
+    </div>
+    <button
+      type="button"
+      data-announcement-close
+      aria-label="Dismiss offer"
+      class="-mr-2 grid size-9 shrink-0 place-items-center rounded-sm hover:bg-amber-500"
+    >
+      <Icon name="close" size={18} />
+    </button>
+  </div>
+</aside>
+
+<script>
+  const KEY = 'deltaline-announcement-dismissed';
+  const bar = document.getElementById('announcement');
+  try {
+    if (sessionStorage.getItem(KEY)) bar?.setAttribute('hidden', '');
+  } catch {
+    // Storage may be blocked. The bar stays visible.
+  }
+  document.querySelector('[data-announcement-close]')?.addEventListener('click', () => {
+    bar?.setAttribute('hidden', '');
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      // Dismissal still applies to this page.
+    }
+  });
+</script>

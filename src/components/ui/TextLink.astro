@@ -1,0 +1,14 @@
+---
+import { DEFAULT_REGION, regionMeta } from '@/data/regionMeta';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const digits = regionMeta[DEFAULT_REGION].phone.replace(/\D/g, '');
+---
+
+<a href={`sms:+1${digits}`} data-sms-link class={className}>
+  <slot>Text us</slot>
+</a>

@@ -1,0 +1,45 @@
+---
+import { photos, type Photo, type PhotoKey } from '@/data/photos';
+import { responsivePhoto } from '@/lib/photoAssets';
+
+interface Props {
+  name: PhotoKey;
+  sizes: string;
+  maxWidth?: number;
+  priority?: boolean;
+  class?: string;
+}
+
+const { name, sizes, maxWidth = 1800, priority = false, class: className } = Astro.props;
+const photo: Photo = photos[name];
+const { source, src, srcSet } = await responsivePhoto(name, maxWidth);
+
+// The clip matches the scale exactly, so the enlarged image always stays inside its box.
+const zoomStyle = (zoom: number) => {
+  const cut = (1 - 1 / zoom) * 100;
+  const left = (cut * 0.6).toFixed(2);
+  const right = (cut * 0.4).toFixed(2);
+  return `transform:scale(${zoom});transform-origin:60% 0;clip-path:inset(0 ${right}% ${cut.toFixed(2)}% ${left}%)`;
+};
+
+const style = [
+  photo.position && `object-position:${photo.position}`,
+  photo.zoom && zoomStyle(photo.zoom),
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<img
+  src={src}
+  srcset={srcSet}
+  sizes={sizes}
+  alt={photo.alt}
+  width={source.width}
+  height={source.height}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  style={style || undefined}
+  class:list={['bg-blue-100 object-cover', className]}
+/>

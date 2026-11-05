@@ -1,0 +1,53 @@
+---
+import { site } from '@/data/site';
+
+interface Props {
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
+const walls = dark ? '#ffffff' : '#1457c8';
+---
+
+<a
+  href="/"
+  class="inline-flex min-h-11 items-center gap-2.5 no-underline"
+  aria-label={`${site.name} home`}
+>
+  <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" class="shrink-0">
+    <path
+      d="M4 22 24 5l20 17M10 19v25h28V19"
+      fill="none"
+      stroke={walls}
+      stroke-width="5"
+      stroke-linecap="square"
+    ></path>
+    <path
+      d="M15 26c3-2.5 6-2.5 9 0s6 2.5 9 0"
+      fill="none"
+      stroke={dark ? '#b9d3f7' : '#1457c8'}
+      stroke-width="3.5"
+      stroke-linecap="round"
+    ></path>
+    <path
+      d="M15 33c3-2.5 6-2.5 9 0s6 2.5 9 0"
+      fill="none"
+      stroke="#ffb020"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    ></path>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        'font-display text-[1.4375rem] font-extrabold tracking-tight',
+        dark ? 'text-white' : 'text-ink',
+      ]}
+    >
+      {site.shortName}
+    </span>
+    <span class:list={['mt-0.5 text-xs font-semibold', dark ? 'text-blue-200' : 'text-ink-soft']}>
+      Heating &amp; Air
+    </span>
+  </span>
+</a>

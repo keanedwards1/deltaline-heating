@@ -1,0 +1,82 @@
+---
+import Button from '@/components/ui/Button.astro';
+import PhoneLink from '@/components/ui/PhoneLink.astro';
+import Photo from '@/components/ui/Photo.astro';
+import type { PhotoKey } from '@/data/photos';
+import type { RegionSlug } from '@/data/regionMeta';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  crumbs?: { name: string; href: string }[];
+  bookHref?: string;
+  bookLabel?: string;
+  region?: RegionSlug;
+  cta?: boolean;
+  photo?: PhotoKey;
+  /** Makes the phone the main action, for urgent pages. */
+  callFirst?: boolean;
+}
+
+const {
+  title,
+  lead,
+  eyebrow,
+  crumbs,
+  bookHref = '/book',
+  bookLabel = 'Book service',
+  region,
+  cta = true,
+  photo,
+  callFirst = false,
+} = Astro.props;
+---
+
+<section class="on-dark blueprint overflow-x-clip bg-blue-800 text-white">
+  <div class:list={['grid', photo && 'lg:grid-cols-[1.15fr_1fr]']}>
+    <div class="hero-copy px-[var(--gutter)] py-9 sm:py-12 lg:py-14">
+      {crumbs && (
+        <div class="mb-6 text-blue-100">
+          <Breadcrumbs crumbs={crumbs} />
+        </div>
+      )}
+      {eyebrow && <p class="t-eyebrow mb-2">{eyebrow}</p>}
+      <h1 class="t-h1 max-w-[20ch]">{title}</h1>
+      {lead && <p class="t-lead mt-3 max-w-[56ch] text-blue-100">{lead}</p>}
+      {cta && (
+        <div class="mt-6 flex flex-wrap gap-3">
+          {callFirst ? (
+            <>
+              <PhoneLink location="page-hero" region={region} icon class="btn btn-primary" />
+              <Button href={bookHref} variant="outline">
+                {bookLabel}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button href={bookHref} arrow>
+                {bookLabel}
+              </Button>
+              <PhoneLink location="page-hero" region={region} icon class="btn btn-outline" />
+            </>
+          )}
+        </div>
+      )}
+      <slot />
+    </div>
+    {photo && (
+      <div class="relative min-h-56 sm:min-h-72 lg:min-h-full">
+        <div class="hero-photo gable-edge absolute inset-0 overflow-hidden">
+          <Photo
+            name={photo}
+            priority
+            sizes="(min-width: 64rem) 47vw, 100vw"
+            class="h-full w-full"
+          />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

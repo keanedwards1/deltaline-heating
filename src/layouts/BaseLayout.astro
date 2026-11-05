@@ -1,0 +1,124 @@
+---
+import '@/styles/global.css';
+import displayFontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyFontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import AnnouncementBar from '@/components/layout/AnnouncementBar.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import MobileCtaBar from '@/components/layout/MobileCtaBar.astro';
+import { DEFAULT_REGION } from '@/data/regionMeta';
+import { site } from '@/data/site';
+import { businessJsonLd } from '@/lib/jsonld';
+import { REGION_KEY } from '@/lib/region';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+  focused?: boolean;
+}
+
+const { title, description, jsonLd = [], noindex = false, focused = false } = Astro.props;
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, origin).toString();
+const fullTitle = title === site.name ? title : `${title} | ${site.shortName}`;
+const structured = [...(Astro.url.pathname === '/' ? [businessJsonLd(origin)] : []), ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en" data-region={DEFAULT_REGION}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#1457c8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline define:vars={{ REGION_KEY }}>
+      try {
+        const stored = localStorage.getItem(REGION_KEY);
+        if (stored === 'bay-area' || stored === 'central-valley') {
+          document.documentElement.dataset.region = stored;
+        }
+      } catch {}
+    </script>
+    {structured.map((data) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body class:list={[!focused && 'pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0']}>
+    <a
+      href="#main"
+      class="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-blue-700 px-4 py-2 font-bold text-white focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+    {!focused && <AnnouncementBar />}
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    {!focused && <MobileCtaBar />}
+    <script>
+      import { initRegion } from '@/lib/region';
+      import { track } from '@/lib/analytics';
+      import { openStatus } from '@/lib/hours';
+      import { isOfferActive } from '@/lib/offers';
+
+      initRegion();
+
+      // Pages are static, so anything date-based has to be checked in the browser.
+      function applyDates() {
+        const now = new Date();
+        const status = openStatus(now);
+        document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((element) => {
+          element.textContent = status.label;
+        });
+        document.querySelectorAll<HTMLElement>('[data-offer-expires]').forEach((element) => {
+          const expired = !isOfferActive({ expiresOn: element.dataset.offerExpires ?? '' }, now);
+          element.toggleAttribute('hidden', expired);
+        });
+        const list = document.querySelector('[data-offer-list]');
+        const empty = document.querySelector<HTMLElement>('[data-offer-empty]');
+        if (list && empty) {
+          empty.hidden = [...list.children].some(
+            (item) => !item.hasAttribute('hidden') && getComputedStyle(item).display !== 'none',
+          );
+        }
+      }
+
+      applyDates();
+      new MutationObserver(applyDates).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-region'],
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        const offer = target.closest<HTMLElement>('[data-offer]')?.dataset.offer;
+        if (offer) track({ name: 'offer_click', offer });
+
+        const link = target.closest<HTMLElement>('[data-phone-link]');
+        if (!link) return;
+        track({
+          name: 'call_click',
+          region: document.documentElement.dataset.region ?? '',
+          location: link.dataset.phoneLocation ?? '',
+        });
+      });
+    </script>
+  </body>
+</html>

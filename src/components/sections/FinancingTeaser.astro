@@ -1,0 +1,36 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const points = [
+  'Monthly payment options',
+  'Quick decision, often the same day',
+  'Available on new systems and larger repairs',
+];
+---
+
+<section class="section bg-blue-50">
+  <div class="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="t-eyebrow mb-2">Paying for it</p>
+      <h2 class="t-h2">A new system shouldn’t wait for a perfect month</h2>
+      <p class="t-lead mt-3 max-w-[50ch] text-ink-soft">
+        When a system fails, you shouldn’t have to choose between comfort and your budget. Spread
+        the cost over time, subject to credit approval.
+      </p>
+      <Button href="/financing" variant="secondary" arrow class="mt-6">
+        See financing options
+      </Button>
+    </div>
+    <ul class="grid gap-3">
+      {points.map((point) => (
+        <li class="card flex items-center gap-3 p-4 font-bold">
+          <span class="grid size-11 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-700">
+            <Icon name="wallet" />
+          </span>
+          {point}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
